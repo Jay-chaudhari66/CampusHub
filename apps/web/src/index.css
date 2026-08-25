@@ -1,0 +1,469 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap');
+
+@import "tailwindcss";
+
+/* =========================================================
+   CampusHub — Tailwind Theme
+   ========================================================= */
+
+@theme {
+  --font-sans:
+    'Inter',
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    sans-serif;
+
+  --font-heading:
+    'DM Sans',
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    sans-serif;
+
+  --color-campus-bg: #f7f7f8;
+  --color-campus-surface: #ffffff;
+  --color-campus-muted: #f4f4f5;
+
+  --color-campus-text: #111113;
+  --color-campus-secondary: #6b6b73;
+  --color-campus-muted-text: #96969f;
+
+  --color-campus-border: #e7e7ea;
+
+  --color-campus-primary: #6366f1;
+  --color-campus-purple: #8b5cf6;
+  --color-campus-blue: #3b82f6;
+}
+
+/* =========================================================
+   CampusHub Design Tokens
+   ========================================================= */
+
+:root {
+  /* -------------------------------------------------------
+     Colors
+     ------------------------------------------------------- */
+
+  --color-bg: #f7f7f8;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f4f4f5;
+  --color-surface-elevated: #ffffff;
+
+  --color-text: #111113;
+  --color-text-secondary: #6b6b73;
+  --color-text-muted: #96969f;
+
+  --color-border: #e7e7ea;
+  --color-border-strong: #d9d9de;
+
+  --color-primary: #6366f1;
+  --color-primary-hover: #5558e8;
+  --color-primary-soft: rgba(99, 102, 241, 0.1);
+
+  --color-purple: #8b5cf6;
+  --color-blue: #3b82f6;
+
+  /* -------------------------------------------------------
+     Gradients
+     ------------------------------------------------------- */
+
+  --gradient-primary:
+    linear-gradient(
+      135deg,
+      #6366f1 0%,
+      #8b5cf6 100%
+    );
+
+  --gradient-aurora:
+    radial-gradient(
+      circle at 20% 20%,
+      rgba(99, 102, 241, 0.14),
+      transparent 35%
+    ),
+    radial-gradient(
+      circle at 80% 30%,
+      rgba(139, 92, 246, 0.12),
+      transparent 35%
+    ),
+    radial-gradient(
+      circle at 50% 90%,
+      rgba(59, 130, 246, 0.1),
+      transparent 40%
+    );
+
+  /* -------------------------------------------------------
+     Typography
+     ------------------------------------------------------- */
+
+  --font-sans:
+    'Inter',
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    sans-serif;
+
+  --font-heading:
+    'DM Sans',
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    sans-serif;
+
+  /* -------------------------------------------------------
+     Radius
+     ------------------------------------------------------- */
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-2xl: 24px;
+  --radius-full: 9999px;
+
+  /* -------------------------------------------------------
+     Shadows
+     ------------------------------------------------------- */
+
+  --shadow-xs:
+    0 1px 2px rgba(0, 0, 0, 0.04);
+
+  --shadow-sm:
+    0 2px 8px rgba(0, 0, 0, 0.04);
+
+  --shadow-md:
+    0 8px 24px rgba(0, 0, 0, 0.06);
+
+  --shadow-lg:
+    0 16px 40px rgba(0, 0, 0, 0.08);
+
+  /* -------------------------------------------------------
+     Glass
+     ------------------------------------------------------- */
+
+  --glass-bg: rgba(255, 255, 255, 0.72);
+  --glass-border: rgba(255, 255, 255, 0.6);
+  --glass-blur: 18px;
+
+  /* -------------------------------------------------------
+     Layout
+     ------------------------------------------------------- */
+
+  --sidebar-width: 260px;
+  --navbar-height: 72px;
+  --content-max-width: 1440px;
+
+  /* -------------------------------------------------------
+     Motion
+     ------------------------------------------------------- */
+
+  --transition-fast: 150ms ease;
+  --transition-normal: 250ms ease;
+  --transition-slow: 400ms ease;
+
+  /* -------------------------------------------------------
+     Browser Defaults
+     ------------------------------------------------------- */
+
+  font-family: var(--font-sans);
+
+  color: var(--color-text);
+  background: var(--color-bg);
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* =========================================================
+   Dark Mode
+   ========================================================= */
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: #09090b;
+    --color-surface: #111113;
+    --color-surface-muted: #18181b;
+    --color-surface-elevated: #1c1c1f;
+
+    --color-text: #f5f5f5;
+    --color-text-secondary: #a1a1aa;
+    --color-text-muted: #71717a;
+
+    --color-border: #27272a;
+    --color-border-strong: #3f3f46;
+
+    --color-primary: #818cf8;
+    --color-primary-hover: #a5b4fc;
+    --color-primary-soft: rgba(129, 140, 248, 0.12);
+
+    --glass-bg: rgba(17, 17, 19, 0.72);
+    --glass-border: rgba(255, 255, 255, 0.08);
+
+    --shadow-xs:
+      0 1px 2px rgba(0, 0, 0, 0.15);
+
+    --shadow-sm:
+      0 2px 8px rgba(0, 0, 0, 0.2);
+
+    --shadow-md:
+      0 8px 24px rgba(0, 0, 0, 0.25);
+
+    --shadow-lg:
+      0 16px 40px rgba(0, 0, 0, 0.35);
+  }
+}
+
+/* =========================================================
+   Global Base Styles
+   ========================================================= */
+
+@layer base {
+  /* -------------------------------------------------------
+     Universal Reset
+     ------------------------------------------------------- */
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  /* -------------------------------------------------------
+     HTML
+     ------------------------------------------------------- */
+
+  html {
+    scroll-behavior: smooth;
+    min-width: 320px;
+  }
+
+  /* -------------------------------------------------------
+     Body
+     ------------------------------------------------------- */
+
+  body {
+    margin: 0;
+    min-width: 320px;
+    min-height: 100vh;
+
+    background: var(--color-bg);
+    color: var(--color-text);
+
+    font-family: var(--font-sans);
+
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* -------------------------------------------------------
+     Root
+     ------------------------------------------------------- */
+
+  #root {
+    width: 100%;
+    min-height: 100vh;
+  }
+
+  /* -------------------------------------------------------
+     Typography
+     ------------------------------------------------------- */
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    margin: 0;
+
+    font-family: var(--font-heading);
+
+    color: var(--color-text);
+
+    letter-spacing: -0.025em;
+  }
+
+  p {
+    margin: 0;
+    color: var(--color-text-secondary);
+  }
+
+  /* -------------------------------------------------------
+     Links
+     
+     IMPORTANT:
+     Do NOT set color: inherit here.
+     Tailwind text-* utilities must be able to control
+     the color of links and buttons.
+     ------------------------------------------------------- */
+
+  a {
+    text-decoration: none;
+  }
+
+  /* -------------------------------------------------------
+     Form Elements
+     ------------------------------------------------------- */
+
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  /* -------------------------------------------------------
+     Images
+     ------------------------------------------------------- */
+
+  img,
+  svg,
+  video,
+  canvas {
+    display: block;
+  }
+
+  img {
+    max-width: 100%;
+  }
+
+  /* -------------------------------------------------------
+     Focus
+     ------------------------------------------------------- */
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+
+  /* -------------------------------------------------------
+     Selection
+     ------------------------------------------------------- */
+
+  ::selection {
+    background: var(--color-primary);
+    color: #ffffff;
+  }
+}
+
+/* =========================================================
+   Scrollbar
+   ========================================================= */
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border-strong);
+  border-radius: var(--radius-full);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-text-muted);
+}
+
+/* =========================================================
+   CampusHub Glass Utility
+   ========================================================= */
+
+.glass {
+  background: var(--glass-bg);
+
+  border: 1px solid var(--glass-border);
+
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+}
+
+/* =========================================================
+   CampusHub Aurora Utility
+   ========================================================= */
+
+.aurora {
+  position: relative;
+  overflow: hidden;
+}
+
+.aurora::before {
+  content: '';
+
+  position: absolute;
+  inset: 0;
+
+  background: var(--gradient-aurora);
+
+  pointer-events: none;
+
+  z-index: 0;
+}
+
+/* =========================================================
+   CampusHub Button / Interactive Helpers
+   ========================================================= */
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* =========================================================
+   Smooth UI Transitions
+   ========================================================= */
+
+button,
+a,
+input,
+textarea,
+select {
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease,
+    box-shadow 180ms ease,
+    transform 180ms ease;
+}
+
+/* =========================================================
+   Prevent Horizontal Overflow
+   ========================================================= */
+
+html,
+body {
+  overflow-x: hidden;
+}
+
+/* =========================================================
+   CampusHub Utility Classes
+   ========================================================= */
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.text-pretty {
+  text-wrap: pretty;
+}
