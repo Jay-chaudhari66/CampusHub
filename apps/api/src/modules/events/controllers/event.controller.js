@@ -1,6 +1,5 @@
 import catchAsync from "../../../common/utils/catchAsync.js";
 import sendResponse from "../../../common/utils/sendResponse.js";
-
 import eventService from "../services/event.service.js";
 
 const createEvent = catchAsync(async (req, res) => {
@@ -17,9 +16,10 @@ const createEvent = catchAsync(async (req, res) => {
 });
 
 const getEventById = catchAsync(async (req, res) => {
-  const event = await eventService.getEventById(
-    req.params.id,
-  );
+  const event =
+    await eventService.getEventById(
+      req.params.id,
+    );
 
   sendResponse(res, {
     message: "Event retrieved successfully",
@@ -28,7 +28,8 @@ const getEventById = catchAsync(async (req, res) => {
 });
 
 const getAllEvents = catchAsync(async (req, res) => {
-  const events = await eventService.getAllEvents();
+  const events =
+    await eventService.getAllEvents();
 
   sendResponse(res, {
     message: "Events retrieved successfully",
@@ -37,12 +38,13 @@ const getAllEvents = catchAsync(async (req, res) => {
 });
 
 const updateEvent = catchAsync(async (req, res) => {
-  const event = await eventService.updateEvent(
-    req.params.id,
-    req.body,
-    req.user._id,
-    req.user.role,
-  );
+  const event =
+    await eventService.updateEvent(
+      req.params.id,
+      req.body,
+      req.user._id,
+      req.user.role,
+    );
 
   sendResponse(res, {
     message: "Event updated successfully",

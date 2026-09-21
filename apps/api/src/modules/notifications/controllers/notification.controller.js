@@ -1,6 +1,5 @@
 import catchAsync from '../../../common/utils/catchAsync.js'
 import sendResponse from '../../../common/utils/sendResponse.js'
-
 import notificationService from '../services/notification.service.js'
 
 const getNotifications = catchAsync(
@@ -79,10 +78,43 @@ const deleteNotification = catchAsync(
   },
 )
 
+/*
+ * =========================
+ * TEST NOTIFICATION
+ * =========================
+ */
+
+const createTestNotification = catchAsync(
+  async (req, res) => {
+    const notification =
+      await notificationService.createNotification({
+        recipient: req.user._id,
+
+        title:
+          'CampusHub Test Notification',
+
+        message:
+          'This is a test notification. If everything is working, you should hear the notification sound.',
+
+        type: 'system',
+
+        priority: 'normal',
+      })
+
+    sendResponse(res, {
+      message:
+        'Test notification created successfully',
+
+      data: notification,
+    })
+  },
+)
+
 export default {
   getNotifications,
   getNotificationById,
   markAsRead,
   markAllAsRead,
   deleteNotification,
+  createTestNotification,
 }

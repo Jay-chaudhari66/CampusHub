@@ -4,7 +4,9 @@ import sanitizeUser from "../../../common/utils/sanitizeUser.js";
 import userService from "../services/user.service.js";
 
 const createUser = catchAsync(async (req, res) => {
-  const user = await userService.createUser(req.body);
+  const user = await userService.createUser(
+    req.body,
+  );
 
   sendResponse(res, {
     statusCode: 201,
@@ -14,7 +16,10 @@ const createUser = catchAsync(async (req, res) => {
 });
 
 const getCurrentUser = catchAsync(async (req, res) => {
-  const user = await userService.getUserById(req.user._id);
+  const user =
+    await userService.getUserById(
+      req.user._id,
+    );
 
   sendResponse(res, {
     message: "Current user retrieved successfully",
@@ -23,10 +28,11 @@ const getCurrentUser = catchAsync(async (req, res) => {
 });
 
 const updateUser = catchAsync(async (req, res) => {
-  const user = await userService.updateUser(
-    req.user._id,
-    req.body,
-  );
+  const user =
+    await userService.updateUser(
+      req.user._id,
+      req.body,
+    );
 
   sendResponse(res, {
     message: "Profile updated successfully",
@@ -35,7 +41,8 @@ const updateUser = catchAsync(async (req, res) => {
 });
 
 const getAllUsers = catchAsync(async (req, res) => {
-  const users = await userService.getAllUsers();
+  const users =
+    await userService.getAllUsers();
 
   sendResponse(res, {
     message: "Users retrieved successfully",
@@ -43,9 +50,24 @@ const getAllUsers = catchAsync(async (req, res) => {
   });
 });
 
+const getFacultyStudents = catchAsync(
+  async (req, res) => {
+    const students =
+      await userService.getFacultyStudents(
+        req.user._id,
+      );
+
+    sendResponse(res, {
+      message: "Faculty students retrieved successfully",
+      data: students,
+    });
+  },
+);
+
 export default {
   createUser,
   getCurrentUser,
   updateUser,
   getAllUsers,
+  getFacultyStudents,
 };

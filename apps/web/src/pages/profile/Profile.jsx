@@ -1,10 +1,12 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import {
   BadgeCheck,
+  BookOpen,
   Camera,
   CheckCircle2,
   Eye,
   EyeOff,
+  GraduationCap,
   KeyRound,
   Loader2,
   LockKeyhole,
@@ -23,6 +25,8 @@ function Profile() {
     updateProfile,
     changePassword,
   } = useAuth()
+
+  const fileInputRef = useRef(null)
 
   const [isEditing, setIsEditing] =
     useState(false)
@@ -54,10 +58,12 @@ function Profile() {
   const [showConfirmPassword, setShowConfirmPassword] =
     useState(false)
 
+  const [imagePreview, setImagePreview] =
+    useState(user?.avatar || '')
+
   const [formData, setFormData] =
     useState({
       fullName: user?.fullName || '',
-      avatar: user?.avatar || '',
     })
 
   const [passwordData, setPasswordData] =
@@ -70,8 +76,9 @@ function Profile() {
   useEffect(() => {
     setFormData({
       fullName: user?.fullName || '',
-      avatar: user?.avatar || '',
     })
+
+    setImagePreview(user?.avatar || '')
   }, [user])
 
   const fullName =
@@ -86,8 +93,8 @@ function Profile() {
   const status =
     user?.status || 'pending'
 
-  const avatar =
-    user?.avatar || ''
+  const academic =
+    user?.academic || {}
 
   const initial =
     fullName.charAt(0).toUpperCase()
@@ -122,12 +129,48 @@ function Profile() {
     setPasswordSuccess('')
   }
 
+  function handleImageSelect(event) {
+    const file =
+      event.target.files?.[0]
+
+    if (!file) {
+      return
+    }
+
+    if (!file.type.startsWith('image/')) {
+      setError(
+        'Please select a valid image file.',
+      )
+      return
+    }
+
+    if (file.size > 5 * 1024 * 1024) {
+      setError(
+        'Profile picture must be smaller than 5 MB.',
+      )
+      return
+    }
+
+    const previewUrl =
+      URL.createObjectURL(file)
+
+    setImagePreview(previewUrl)
+    setError('')
+    setSuccess(
+      'Profile picture selected. Upload storage will be added later.',
+    )
+
+    event.target.value = ''
+  }
+
+  function handleUploadClick() {
+    fileInputRef.current?.click()
+  }
+
   function handleEdit() {
     setFormData({
       fullName:
         user?.fullName || '',
-      avatar:
-        user?.avatar || '',
     })
 
     setError('')
@@ -139,9 +182,9 @@ function Profile() {
     setFormData({
       fullName:
         user?.fullName || '',
-      avatar:
-        user?.avatar || '',
     })
+
+    setImagePreview(user?.avatar || '')
 
     setError('')
     setSuccess('')
@@ -157,9 +200,6 @@ function Profile() {
     const trimmedName =
       formData.fullName.trim()
 
-    const trimmedAvatar =
-      formData.avatar.trim()
-
     if (trimmedName.length < 3) {
       setError(
         'Full name must be at least 3 characters.',
@@ -174,24 +214,11 @@ function Profile() {
       return
     }
 
-    if (
-      trimmedAvatar &&
-      !/^https?:\/\/[\w.-]+(:\d+)?(\/[^\s]*)?$/i.test(
-        trimmedAvatar,
-      )
-    ) {
-      setError(
-        'Avatar must be a valid URL.',
-      )
-      return
-    }
-
     setIsSaving(true)
 
     try {
       await updateProfile({
         fullName: trimmedName,
-        avatar: trimmedAvatar,
       })
 
       setSuccess(
@@ -209,9 +236,7 @@ function Profile() {
     }
   }
 
-  async function handlePasswordSubmit(
-    event,
-  ) {
+  async function handlePasswordSubmit(event) {
     event.preventDefault()
 
     setPasswordError('')
@@ -327,15 +352,16 @@ function Profile() {
       )}
 
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
+        {/* Profile Card */}
         <section className="overflow-hidden rounded-3xl border border-zinc-200 bg-white shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
           <div className="h-28 bg-gradient-to-br from-indigo-500 via-violet-500 to-blue-500" />
 
           <div className="relative px-6 pb-6">
-            <div className="-mt-14 flex items-end justify-between">
-              <div className="relative">
-                {avatar ? (
+            <div className="-mt-14">
+              <div className="relative w-fit">
+                {imagePreview ? (
                   <img
-                    src={avatar}
+                    src={imagePreview}
                     alt={fullName}
                     className="size-28 rounded-3xl border-4 border-white object-cover shadow-lg dark:border-zinc-900"
                   />
@@ -345,10 +371,32 @@ function Profile() {
                   </div>
                 )}
 
-                <div className="absolute -bottom-2 -right-2 grid size-9 place-items-center rounded-xl border border-zinc-200 bg-white text-zinc-600 shadow-md dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-300">
+                <button
+                  type="button"
+                  onClick={handleUploadClick}
+                  className="absolute -bottom-2 -right-2 grid size-9 place-items-center rounded-xl border border-zinc-200 bg-white text-zinc-600 shadow-md transition-colors hover:bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-700"
+                  title="Upload profile picture"
+                >
                   <Camera size={16} />
-                </div>
+                </button>
+
+                <input
+                  ref={fileInputRef}
+                  type="file"
+                  accept="image/*"
+                  onChange={handleImageSelect}
+                  className="hidden"
+                />
               </div>
+
+              <button
+                type="button"
+                onClick={handleUploadClick}
+                className="mt-4 inline-flex items-center gap-2 rounded-xl border border-zinc-200 bg-white px-3.5 py-2 text-xs font-semibold text-zinc-600 transition-colors hover:bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800"
+              >
+                <Camera size={14} />
+                Upload Profile Picture
+              </button>
             </div>
 
             <div className="mt-5">
@@ -375,6 +423,7 @@ function Profile() {
           </div>
         </section>
 
+        {/* Personal + Academic Information */}
         <section className="rounded-3xl border border-zinc-200 bg-white p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-900 sm:p-7 lg:col-span-2">
           {isEditing ? (
             <form onSubmit={handleSubmit}>
@@ -427,69 +476,36 @@ function Profile() {
                 </div>
               </div>
 
-              <div className="mt-7 space-y-5">
-                <div>
-                  <label
-                    htmlFor="fullName"
-                    className="mb-2 block text-sm font-semibold text-zinc-800 dark:text-zinc-200"
-                  >
-                    Full name
-                  </label>
+              <div className="mt-7">
+                <label
+                  htmlFor="fullName"
+                  className="mb-2 block text-sm font-semibold text-zinc-800 dark:text-zinc-200"
+                >
+                  Full name
+                </label>
 
-                  <div className="relative">
-                    <User
-                      size={17}
-                      className="absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-400"
-                    />
+                <div className="relative">
+                  <User
+                    size={17}
+                    className="absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-400"
+                  />
 
-                    <input
-                      id="fullName"
-                      name="fullName"
-                      type="text"
-                      value={formData.fullName}
-                      onChange={handleInputChange}
-                      maxLength={100}
-                      disabled={isSaving}
-                      className="h-11 w-full rounded-xl border border-zinc-200 bg-zinc-50 pl-10 pr-4 text-sm text-zinc-950 outline-none transition-all placeholder:text-zinc-400 focus:border-indigo-400 focus:bg-white focus:ring-4 focus:ring-indigo-500/10 disabled:cursor-not-allowed disabled:opacity-60 dark:border-zinc-700 dark:bg-zinc-950 dark:text-white dark:focus:border-indigo-500 dark:focus:bg-zinc-900"
-                      placeholder="Enter your full name"
-                    />
-                  </div>
-
-                  <p className="mt-2 text-xs text-zinc-400">
-                    Your name must be between 3 and 100 characters.
-                  </p>
+                  <input
+                    id="fullName"
+                    name="fullName"
+                    type="text"
+                    value={formData.fullName}
+                    onChange={handleInputChange}
+                    maxLength={100}
+                    disabled={isSaving}
+                    className="h-11 w-full rounded-xl border border-zinc-200 bg-zinc-50 pl-10 pr-4 text-sm text-zinc-950 outline-none transition-all placeholder:text-zinc-400 focus:border-indigo-400 focus:bg-white focus:ring-4 focus:ring-indigo-500/10 disabled:cursor-not-allowed disabled:opacity-60 dark:border-zinc-700 dark:bg-zinc-950 dark:text-white dark:focus:border-indigo-500 dark:focus:bg-zinc-900"
+                    placeholder="Enter your full name"
+                  />
                 </div>
 
-                <div>
-                  <label
-                    htmlFor="avatar"
-                    className="mb-2 block text-sm font-semibold text-zinc-800 dark:text-zinc-200"
-                  >
-                    Avatar URL
-                  </label>
-
-                  <div className="relative">
-                    <Camera
-                      size={17}
-                      className="absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-400"
-                    />
-
-                    <input
-                      id="avatar"
-                      name="avatar"
-                      type="url"
-                      value={formData.avatar}
-                      onChange={handleInputChange}
-                      disabled={isSaving}
-                      className="h-11 w-full rounded-xl border border-zinc-200 bg-zinc-50 pl-10 pr-4 text-sm text-zinc-950 outline-none transition-all placeholder:text-zinc-400 focus:border-indigo-400 focus:bg-white focus:ring-4 focus:ring-indigo-500/10 disabled:cursor-not-allowed disabled:opacity-60 dark:border-zinc-700 dark:bg-zinc-950 dark:text-white dark:focus:border-indigo-500 dark:focus:bg-zinc-900"
-                      placeholder="https://example.com/avatar.jpg"
-                    />
-                  </div>
-
-                  <p className="mt-2 text-xs text-zinc-400">
-                    Leave empty if you don't want to use a profile image.
-                  </p>
-                </div>
+                <p className="mt-2 text-xs text-zinc-400">
+                  Your name must be between 3 and 100 characters.
+                </p>
               </div>
             </form>
           ) : (
@@ -519,6 +535,7 @@ function Profile() {
                 </button>
               </div>
 
+              {/* Personal Details */}
               <div className="mt-7 grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div className="rounded-2xl border border-zinc-200 bg-zinc-50 p-4 dark:border-zinc-800 dark:bg-zinc-950">
                   <div className="flex items-center gap-3">
@@ -594,11 +611,131 @@ function Profile() {
                   </div>
                 </div>
               </div>
+
+              {/* Academic Information */}
+              <div className="mt-8 border-t border-zinc-100 pt-7 dark:border-zinc-800">
+                <div>
+                  <span className="text-xs font-semibold uppercase tracking-[0.12em] text-indigo-500">
+                    Academic information
+                  </span>
+
+                  <h3 className="mt-2 flex items-center gap-2 font-heading text-xl font-bold text-zinc-950 dark:text-white">
+                    <GraduationCap
+                      size={21}
+                      className="text-indigo-500"
+                    />
+                    Education details
+                  </h3>
+
+                  <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
+                    Your academic information registered with CampusHub.
+                  </p>
+                </div>
+
+                <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  <div className="rounded-2xl border border-zinc-200 bg-zinc-50 p-4 dark:border-zinc-800 dark:bg-zinc-950">
+                    <div className="flex items-start gap-3">
+                      <div className="grid size-9 shrink-0 place-items-center rounded-xl bg-indigo-500/10 text-indigo-500">
+                        <GraduationCap size={17} />
+                      </div>
+
+                      <div className="min-w-0">
+                        <p className="text-xs font-medium text-zinc-400">
+                          University
+                        </p>
+
+                        <p className="mt-1 text-sm font-semibold leading-5 text-zinc-950 dark:text-white">
+                          {academic.university || 'Not available'}
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="rounded-2xl border border-zinc-200 bg-zinc-50 p-4 dark:border-zinc-800 dark:bg-zinc-950">
+                    <div className="flex items-start gap-3">
+                      <div className="grid size-9 shrink-0 place-items-center rounded-xl bg-blue-500/10 text-blue-500">
+                        <BookOpen size={17} />
+                      </div>
+
+                      <div className="min-w-0">
+                        <p className="text-xs font-medium text-zinc-400">
+                          College
+                        </p>
+
+                        <p className="mt-1 text-sm font-semibold leading-5 text-zinc-950 dark:text-white">
+                          {academic.college || 'Not available'}
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="rounded-2xl border border-zinc-200 bg-zinc-50 p-4 dark:border-zinc-800 dark:bg-zinc-950">
+                    <div className="flex items-start gap-3">
+                      <div className="grid size-9 shrink-0 place-items-center rounded-xl bg-violet-500/10 text-violet-500">
+                        <BookOpen size={17} />
+                      </div>
+
+                      <div className="min-w-0">
+                        <p className="text-xs font-medium text-zinc-400">
+                          Department
+                        </p>
+
+                        <p className="mt-1 text-sm font-semibold leading-5 text-zinc-950 dark:text-white">
+                          {academic.department || 'Not available'}
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+
+                  {role === 'student' && (
+                    <>
+                      <div className="rounded-2xl border border-zinc-200 bg-zinc-50 p-4 dark:border-zinc-800 dark:bg-zinc-950">
+                        <div className="flex items-start gap-3">
+                          <div className="grid size-9 shrink-0 place-items-center rounded-xl bg-amber-500/10 text-amber-500">
+                            <GraduationCap size={17} />
+                          </div>
+
+                          <div className="min-w-0">
+                            <p className="text-xs font-medium text-zinc-400">
+                              Degree
+                            </p>
+
+                            <p className="mt-1 text-sm font-semibold leading-5 text-zinc-950 dark:text-white">
+                              {academic.degree || 'Not available'}
+                            </p>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="rounded-2xl border border-zinc-200 bg-zinc-50 p-4 dark:border-zinc-800 dark:bg-zinc-950">
+                        <div className="flex items-start gap-3">
+                          <div className="grid size-9 shrink-0 place-items-center rounded-xl bg-emerald-500/10 text-emerald-500">
+                            <BookOpen size={17} />
+                          </div>
+
+                          <div>
+                            <p className="text-xs font-medium text-zinc-400">
+                              Semester
+                            </p>
+
+                            <p className="mt-1 text-sm font-semibold text-zinc-950 dark:text-white">
+                              {academic.semester
+                                ? `Semester ${academic.semester}`
+                                : 'Not available'}
+                            </p>
+                          </div>
+                        </div>
+                      </div>
+                    </>
+                  )}
+                </div>
+              </div>
             </>
           )}
         </section>
       </div>
 
+      {/* Security */}
       <section className="mt-5 rounded-3xl border border-zinc-200 bg-white p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-900 sm:p-7">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
           <div>

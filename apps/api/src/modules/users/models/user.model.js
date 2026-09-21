@@ -1,11 +1,52 @@
 import mongoose from "mongoose";
+
 import validator from "validator";
+
 import bcrypt from "bcrypt";
 
 import {
   USER_ROLES,
   USER_STATUS,
 } from "../constants/user.constants.js";
+
+// Academic information
+const academicSchema = new mongoose.Schema(
+  {
+    university: {
+      type: String,
+      trim: true,
+      default: "",
+    },
+
+    college: {
+      type: String,
+      trim: true,
+      default: "",
+    },
+
+    department: {
+      type: String,
+      trim: true,
+      default: "",
+    },
+
+    degree: {
+      type: String,
+      trim: true,
+      default: "",
+    },
+
+    semester: {
+      type: Number,
+      min: 1,
+      max: 12,
+      default: null,
+    },
+  },
+  {
+    _id: false,
+  },
+);
 
 const userSchema = new mongoose.Schema(
   {
@@ -51,6 +92,12 @@ const userSchema = new mongoose.Schema(
     avatar: {
       type: String,
       default: "",
+    },
+
+    // Academic information
+    academic: {
+      type: academicSchema,
+      default: () => ({}),
     },
 
     isEmailVerified: {

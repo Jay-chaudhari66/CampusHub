@@ -1,4 +1,6 @@
-import { useState } from 'react'
+import {
+  useState,
+} from 'react'
 
 import {
   ArrowRight,
@@ -30,6 +32,17 @@ function Register() {
     password: '',
     confirmPassword: '',
     role: 'student',
+
+    academic: {
+      university:
+        'Veer Narmad South Gujarat University',
+      college:
+        'J.P. Dawar Institute of Information and Technology',
+      department:
+        'Information Communication Technology',
+      degree: 'M.Sc IT',
+      semester: '',
+    },
   })
 
   const [showPassword, setShowPassword] =
@@ -47,6 +60,46 @@ function Register() {
   const [success, setSuccess] =
     useState('')
 
+  /* =========================
+     FIXED ACADEMIC DETAILS
+  ========================== */
+
+  const university =
+    'Veer Narmada South Gujarat University'
+
+  const college =
+    'J.P. Dawar Institute of Information and Technology'
+
+  const department =
+    'Information Communication Technology'
+
+  const degree =
+    'M.Sc IT'
+
+  const semesterOptions = [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+  ]
+
+  /* =========================
+     DROPDOWN STYLES
+  ========================== */
+
+  const selectClassName =
+    'h-12 w-full appearance-none rounded-xl border border-zinc-200 bg-zinc-50 px-4 text-sm text-zinc-950 outline-none transition-all focus:border-indigo-500 focus:bg-white focus:ring-4 focus:ring-indigo-500/10 disabled:cursor-not-allowed disabled:opacity-60 dark:border-zinc-800 dark:bg-zinc-950 dark:text-white dark:focus:bg-zinc-950'
+
+  /* =========================
+     NORMAL FORM CHANGE
+  ========================== */
+
   function handleChange(event) {
     const {
       name,
@@ -62,6 +115,31 @@ function Register() {
     setSuccess('')
   }
 
+  /* =========================
+     SEMESTER CHANGE
+  ========================== */
+
+  function handleSemesterChange(event) {
+    const {
+      value,
+    } = event.target
+
+    setFormData((previous) => ({
+      ...previous,
+      academic: {
+        ...previous.academic,
+        semester: value,
+      },
+    }))
+
+    setError('')
+    setSuccess('')
+  }
+
+  /* =========================
+     ROLE CHANGE
+  ========================== */
+
   function handleRoleChange(role) {
     if (loading) {
       return
@@ -70,11 +148,26 @@ function Register() {
     setFormData((previous) => ({
       ...previous,
       role,
+      academic: {
+        ...previous.academic,
+        university,
+        college,
+        department,
+        degree,
+        semester:
+          role === 'faculty'
+            ? ''
+            : previous.academic.semester,
+      },
     }))
 
     setError('')
     setSuccess('')
   }
+
+  /* =========================
+     SUBMIT
+  ========================== */
 
   async function handleSubmit(event) {
     event.preventDefault()
@@ -98,6 +191,9 @@ function Register() {
 
     const role =
       formData.role
+
+    const semester =
+      formData.academic.semester
 
     /* =========================
        FULL NAME
@@ -141,6 +237,20 @@ function Register() {
     ) {
       setError(
         'Please select a valid account type.',
+      )
+      return
+    }
+
+    /* =========================
+       SEMESTER
+    ========================== */
+
+    if (
+      role === 'student' &&
+      !semester
+    ) {
+      setError(
+        'Please select your semester.',
       )
       return
     }
@@ -191,6 +301,20 @@ function Register() {
         email,
         password,
         role,
+
+        academic: {
+          university,
+          college,
+          department,
+          degree:
+            role === 'student'
+              ? degree
+              : '',
+          semester:
+            role === 'student'
+              ? Number(semester)
+              : null,
+        },
       })
 
       setSuccess(
@@ -203,6 +327,14 @@ function Register() {
         password: '',
         confirmPassword: '',
         role: 'student',
+
+        academic: {
+          university,
+          college,
+          department,
+          degree,
+          semester: '',
+        },
       })
 
       setTimeout(() => {
@@ -223,9 +355,7 @@ function Register() {
   return (
     <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-zinc-50 px-4 py-10 dark:bg-zinc-950 sm:px-6">
 
-      {/* =========================
-          BACKGROUND
-      ========================== */}
+      {/* BACKGROUND */}
 
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
 
@@ -239,9 +369,7 @@ function Register() {
 
       <div className="relative z-10 w-full max-w-md">
 
-        {/* =========================
-            BRAND
-        ========================== */}
+        {/* BRAND */}
 
         <div className="mb-8 text-center">
 
@@ -266,15 +394,11 @@ function Register() {
 
         </div>
 
-        {/* =========================
-            REGISTER CARD
-        ========================== */}
+        {/* REGISTER CARD */}
 
         <section className="rounded-[28px] border border-zinc-200/80 bg-white/85 p-6 shadow-xl shadow-zinc-900/5 backdrop-blur-xl sm:p-8 dark:border-zinc-800/80 dark:bg-zinc-900/85">
 
-          {/* =========================
-              HEADER
-          ========================== */}
+          {/* HEADER */}
 
           <div className="text-center">
 
@@ -294,9 +418,7 @@ function Register() {
 
           </div>
 
-          {/* =========================
-              ERROR
-          ========================== */}
+          {/* ERROR */}
 
           {error && (
             <div
@@ -307,9 +429,7 @@ function Register() {
             </div>
           )}
 
-          {/* =========================
-              SUCCESS
-          ========================== */}
+          {/* SUCCESS */}
 
           {success && (
             <div
@@ -320,18 +440,14 @@ function Register() {
             </div>
           )}
 
-          {/* =========================
-              FORM
-          ========================== */}
+          {/* FORM */}
 
           <form
             onSubmit={handleSubmit}
             className="mt-8 space-y-5"
           >
 
-            {/* =========================
-                FULL NAME
-            ========================== */}
+            {/* FULL NAME */}
 
             <div>
 
@@ -366,9 +482,7 @@ function Register() {
 
             </div>
 
-            {/* =========================
-                EMAIL
-            ========================== */}
+            {/* EMAIL */}
 
             <div>
 
@@ -402,9 +516,7 @@ function Register() {
 
             </div>
 
-            {/* =========================
-                ACCOUNT TYPE
-            ========================== */}
+            {/* ACCOUNT TYPE */}
 
             <div>
 
@@ -451,13 +563,10 @@ function Register() {
                           : 'bg-indigo-500/10 text-indigo-500',
                       ].join(' ')}
                     >
-                      <GraduationCap
-                        size={18}
-                      />
+                      <GraduationCap size={18} />
                     </div>
 
-                    {formData.role ===
-                      'student' && (
+                    {formData.role === 'student' && (
                       <span className="size-2 rounded-full bg-indigo-500" />
                     )}
 
@@ -505,8 +614,7 @@ function Register() {
                       <Users size={18} />
                     </div>
 
-                    {formData.role ===
-                      'faculty' && (
+                    {formData.role === 'faculty' && (
                       <span className="size-2 rounded-full bg-violet-500" />
                     )}
 
@@ -526,9 +634,139 @@ function Register() {
 
             </div>
 
-            {/* =========================
-                PASSWORD
-            ========================== */}
+            {/* FIXED ACADEMIC DETAILS */}
+
+            <div>
+
+              <label className="mb-2 block text-xs font-semibold text-zinc-700 dark:text-zinc-300">
+                Academic details
+              </label>
+
+              <div className="space-y-3">
+
+                <div className="rounded-xl border border-zinc-200 bg-zinc-50 px-4 py-3 dark:border-zinc-800 dark:bg-zinc-950">
+
+                  <p className="text-[10px] font-semibold uppercase tracking-wide text-zinc-400">
+                    University
+                  </p>
+
+                  <p className="mt-1 text-sm font-medium text-zinc-900 dark:text-white">
+                    {university}
+                  </p>
+
+                </div>
+
+                <div className="rounded-xl border border-zinc-200 bg-zinc-50 px-4 py-3 dark:border-zinc-800 dark:bg-zinc-950">
+
+                  <p className="text-[10px] font-semibold uppercase tracking-wide text-zinc-400">
+                    College
+                  </p>
+
+                  <p className="mt-1 text-sm font-medium text-zinc-900 dark:text-white">
+                    {college}
+                  </p>
+
+                </div>
+
+                <div className="rounded-xl border border-zinc-200 bg-zinc-50 px-4 py-3 dark:border-zinc-800 dark:bg-zinc-950">
+
+                  <p className="text-[10px] font-semibold uppercase tracking-wide text-zinc-400">
+                    Department
+                  </p>
+
+                  <p className="mt-1 text-sm font-medium text-zinc-900 dark:text-white">
+                    {department}
+                  </p>
+
+                </div>
+
+                {formData.role === 'student' && (
+                  <div className="rounded-xl border border-zinc-200 bg-zinc-50 px-4 py-3 dark:border-zinc-800 dark:bg-zinc-950">
+
+                    <p className="text-[10px] font-semibold uppercase tracking-wide text-zinc-400">
+                      Degree / Program
+                    </p>
+
+                    <p className="mt-1 text-sm font-medium text-zinc-900 dark:text-white">
+                      {degree}
+                    </p>
+
+                  </div>
+                )}
+
+              </div>
+
+            </div>
+
+            {/* SEMESTER */}
+
+            {formData.role === 'student' && (
+              <div>
+
+                <label
+                  htmlFor="semester"
+                  className="mb-2 block text-xs font-semibold text-zinc-700 dark:text-zinc-300"
+                >
+                  Semester
+                </label>
+
+                <div className="relative">
+
+                  <select
+                    id="semester"
+                    name="semester"
+                    value={formData.academic.semester}
+                    onChange={handleSemesterChange}
+                    disabled={loading}
+                    className={selectClassName}
+                  >
+
+                    <option
+                      value=""
+                      className="bg-zinc-950 text-white"
+                    >
+                      Select semester
+                    </option>
+
+                    {semesterOptions.map(
+                      (semester) => (
+                        <option
+                          key={semester}
+                          value={semester}
+                          className="bg-zinc-950 text-white"
+                        >
+                          Semester {semester}
+                        </option>
+                      ),
+                    )}
+
+                  </select>
+
+                  {/* CUSTOM DROPDOWN ARROW */}
+
+                  <div className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-zinc-400">
+
+                    <svg
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    >
+                      <path d="m6 9 6 6 6-6" />
+                    </svg>
+
+                  </div>
+
+                </div>
+
+              </div>
+            )}
+
+            {/* PASSWORD */}
 
             <div>
 
@@ -578,22 +816,18 @@ function Register() {
                   }
                   className="absolute right-2 top-1/2 grid size-8 -translate-y-1/2 place-items-center rounded-lg text-zinc-400 transition-colors hover:bg-zinc-200 hover:text-zinc-700 disabled:cursor-not-allowed dark:hover:bg-zinc-800 dark:hover:text-zinc-200"
                 >
-
                   {showPassword ? (
                     <EyeOff size={17} />
                   ) : (
                     <Eye size={17} />
                   )}
-
                 </button>
 
               </div>
 
             </div>
 
-            {/* =========================
-                CONFIRM PASSWORD
-            ========================== */}
+            {/* CONFIRM PASSWORD */}
 
             <div>
 
@@ -645,22 +879,18 @@ function Register() {
                   }
                   className="absolute right-2 top-1/2 grid size-8 -translate-y-1/2 place-items-center rounded-lg text-zinc-400 transition-colors hover:bg-zinc-200 hover:text-zinc-700 disabled:cursor-not-allowed dark:hover:bg-zinc-800 dark:hover:text-zinc-200"
                 >
-
                   {showConfirmPassword ? (
                     <EyeOff size={17} />
                   ) : (
                     <Eye size={17} />
                   )}
-
                 </button>
 
               </div>
 
             </div>
 
-            {/* =========================
-                SUBMIT
-            ========================== */}
+            {/* SUBMIT */}
 
             <button
               type="submit"
@@ -689,9 +919,7 @@ function Register() {
 
           </form>
 
-          {/* =========================
-              SECURITY
-          ========================== */}
+          {/* SECURITY */}
 
           <div className="mt-6 flex items-center justify-center gap-2 text-[11px] font-medium text-zinc-400">
 
@@ -704,9 +932,7 @@ function Register() {
 
           </div>
 
-          {/* =========================
-              LOGIN
-          ========================== */}
+          {/* LOGIN */}
 
           <div className="mt-7 border-t border-zinc-100 pt-6 text-center dark:border-zinc-800">
 
@@ -725,9 +951,7 @@ function Register() {
 
         </section>
 
-        {/* =========================
-            BACK
-        ========================== */}
+        {/* BACK */}
 
         <div className="mt-6 text-center">
 

@@ -1,6 +1,9 @@
 import eventRepository from "../repositories/event.repository.js";
+
 import userRepository from "../../users/repositories/user.repository.js";
+
 import notificationService from "../../notifications/services/notification.service.js";
+
 import ApiError from "../../../common/errors/ApiError.js";
 
 import {
@@ -14,15 +17,17 @@ import {
 
 class EventService {
   async createEvent(eventData, userId) {
-    const event = await eventRepository.create({
-      ...eventData,
-      organizer: userId,
-    });
+    const event =
+      await eventRepository.create({
+        ...eventData,
+        organizer: userId,
+      });
 
     // Find all students
-    const students = await userRepository.findAll({
-      role: USER_ROLES.STUDENT,
-    });
+    const students =
+      await userRepository.findAll({
+        role: USER_ROLES.STUDENT,
+      });
 
     // Create notification for every student
     await Promise.all(
@@ -32,7 +37,8 @@ class EventService {
           title: "New Campus Event",
           message: `${event.title} has been added to the campus calendar.`,
           type: NOTIFICATION_TYPES.EVENT,
-          priority: NOTIFICATION_PRIORITY.NORMAL,
+          priority:
+            NOTIFICATION_PRIORITY.NORMAL,
           relatedId: event._id,
           relatedModel: "Event",
         }),
@@ -43,10 +49,14 @@ class EventService {
   }
 
   async getEventById(id) {
-    const event = await eventRepository.findById(id);
+    const event =
+      await eventRepository.findById(id);
 
     if (!event) {
-      throw new ApiError(404, "Event not found");
+      throw new ApiError(
+        404,
+        "Event not found",
+      );
     }
 
     return event;
@@ -56,11 +66,20 @@ class EventService {
     return eventRepository.findAll(filter);
   }
 
-  async updateEvent(id, updateData, userId, userRole) {
-    const event = await eventRepository.findById(id);
+  async updateEvent(
+    id,
+    updateData,
+    userId,
+    userRole,
+  ) {
+    const event =
+      await eventRepository.findById(id);
 
     if (!event) {
-      throw new ApiError(404, "Event not found");
+      throw new ApiError(
+        404,
+        "Event not found",
+      );
     }
 
     const isSuperAdmin =
@@ -94,11 +113,19 @@ class EventService {
     );
   }
 
-  async deleteEvent(id, userId, userRole) {
-    const event = await eventRepository.findById(id);
+  async deleteEvent(
+    id,
+    userId,
+    userRole,
+  ) {
+    const event =
+      await eventRepository.findById(id);
 
     if (!event) {
-      throw new ApiError(404, "Event not found");
+      throw new ApiError(
+        404,
+        "Event not found",
+      );
     }
 
     const isSuperAdmin =

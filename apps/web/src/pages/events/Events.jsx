@@ -55,6 +55,9 @@ function Events() {
   const [createSuccess, setCreateSuccess] =
     useState('')
 
+  const [currentTime, setCurrentTime] =
+    useState(new Date())
+
   const [formData, setFormData] =
     useState({
       title: '',
@@ -65,6 +68,20 @@ function Events() {
       location: '',
       category: 'other',
     })
+
+  /* ==================================================
+     LIVE CLOCK
+  ================================================== */
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setCurrentTime(new Date())
+    }, 30000)
+
+    return () => {
+      clearInterval(timer)
+    }
+  }, [])
 
   /* ==================================================
      LOAD EVENTS
@@ -279,6 +296,139 @@ function Events() {
     }
 
     return value
+  }
+
+  /* ==================================================
+     EVENT STATUS
+  ================================================== */
+
+  function getEventDateTime(
+    date,
+    time,
+  ) {
+    if (!date || !time) {
+      return null
+    }
+
+    const dateValue =
+      String(date).split('T')[0]
+
+    const timeValue =
+      String(time).trim()
+
+    let normalizedTime =
+      timeValue
+
+    /*
+      Convert 12-hour time such as:
+      6:30 PM
+      into:
+      18:30
+    */
+    const twelveHourMatch =
+      timeValue.match(
+        /^(\d{1,2}):(\d{2})\s?(AM|PM)$/i,
+      )
+
+    if (twelveHourMatch) {
+      let hours =
+        Number(twelveHourMatch[1])
+
+      const minutes =
+        twelveHourMatch[2]
+
+      const period =
+        twelveHourMatch[3].toUpperCase()
+
+      if (period === 'PM' && hours !== 12) {
+        hours += 12
+      }
+
+      if (period === 'AM' && hours === 12) {
+        hours = 0
+      }
+
+      normalizedTime = `${String(
+        hours,
+      ).padStart(2, '0')}:${minutes}`
+    }
+
+    const eventDateTime = new Date(
+      `${dateValue}T${normalizedTime}:00`,
+    )
+
+    if (
+      Number.isNaN(
+        eventDateTime.getTime(),
+      )
+    ) {
+      return null
+    }
+
+    return eventDateTime
+  }
+
+  function getEventStatus(event) {
+    const startDateTime =
+      getEventDateTime(
+        event.date,
+        event.startTime,
+      )
+
+    const endDateTime =
+      getEventDateTime(
+        event.date,
+        event.endTime,
+      )
+
+    if (!startDateTime) {
+      return 'UPCOMING'
+    }
+
+    /*
+      If there is no valid end time,
+      use the start time to determine
+      whether the event has passed.
+    */
+    if (!endDateTime) {
+      if (
+        currentTime.getTime() >=
+        startDateTime.getTime()
+      ) {
+        return 'COMPLETED'
+      }
+
+      return 'UPCOMING'
+    }
+
+    if (
+      currentTime.getTime() <
+      startDateTime.getTime()
+    ) {
+      return 'UPCOMING'
+    }
+
+    if (
+      currentTime.getTime() <
+      endDateTime.getTime()
+    ) {
+      return 'ONGOING'
+    }
+
+    return 'COMPLETED'
+  }
+
+  function getStatusStyle(status) {
+    switch (status) {
+      case 'ONGOING':
+        return 'border-blue-500/10 bg-blue-500/10 text-blue-400'
+
+      case 'COMPLETED':
+        return 'border-zinc-500/10 bg-zinc-500/10 text-zinc-400'
+
+      default:
+        return 'border-emerald-500/10 bg-emerald-500/10 text-emerald-400'
+    }
   }
 
   /* ==================================================
@@ -699,6 +849,9 @@ function Events() {
                 event.category,
               )
 
+            const eventStatus =
+              getEventStatus(event)
+
             return (
               <article
                 key={event._id}
@@ -719,8 +872,12 @@ function Events() {
                       {event.category || 'Other'}
                     </span>
 
-                    <span className="rounded-full border border-emerald-500/10 bg-emerald-500/10 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-emerald-400">
-                      {event.status || 'Upcoming'}
+                    <span
+                      className={`rounded-full border px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wider ${getStatusStyle(
+                        eventStatus,
+                      )}`}
+                    >
+                      {eventStatus}
                     </span>
 
                   </div>
@@ -892,6 +1049,11 @@ function Events() {
                     selectedEvent.date,
                   )
 
+                const eventStatus =
+                  getEventStatus(
+                    selectedEvent,
+                  )
+
                 return (
                   <>
                     <div
@@ -941,9 +1103,12 @@ function Events() {
 
                       <div className="flex items-center justify-between gap-3">
 
-                        <span className="rounded-full border border-emerald-500/10 bg-emerald-500/10 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-emerald-400">
-                          {selectedEvent.status ||
-                            'Upcoming'}
+                        <span
+                          className={`rounded-full border px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wider ${getStatusStyle(
+                            eventStatus,
+                          )}`}
+                        >
+                          {eventStatus}
                         </span>
 
                         <span className="text-sm text-zinc-500">

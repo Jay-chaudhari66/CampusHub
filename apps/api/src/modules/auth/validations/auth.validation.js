@@ -36,6 +36,43 @@ export const registerValidation = [
     .withMessage(
       "Role must be either student or faculty",
     ),
+
+  body("academic.university")
+    .trim()
+    .notEmpty()
+    .withMessage("University is required"),
+
+  body("academic.college")
+    .trim()
+    .notEmpty()
+    .withMessage("College is required"),
+
+  body("academic.department")
+    .trim()
+    .notEmpty()
+    .withMessage("Department is required"),
+
+  body("academic.degree")
+    .if(
+      (value, { req }) =>
+        req.body.role === "student",
+    )
+    .trim()
+    .notEmpty()
+    .withMessage("Degree is required for students"),
+
+  body("academic.semester")
+    .if(
+      (value, { req }) =>
+        req.body.role === "student",
+    )
+    .notEmpty()
+    .withMessage("Semester is required for students")
+    .isInt({ min: 1, max: 10 })
+    .withMessage(
+      "Semester must be between 1 and 10",
+    )
+    .toInt(),
 ];
 
 export const loginValidation = [

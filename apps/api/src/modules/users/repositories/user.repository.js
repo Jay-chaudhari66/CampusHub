@@ -17,11 +17,28 @@ class UserRepository {
     return User.find(filter);
   }
 
+  async findStudentsByAcademic(academic) {
+    return User.find({
+      role: "student",
+      "academic.university": academic.university,
+      "academic.college": academic.college,
+      "academic.department": academic.department,
+      "academic.degree": academic.degree,
+      "academic.semester": academic.semester,
+    })
+      .select("_id fullName email avatar academic")
+      .sort({ fullName: 1 });
+  }
+
   async updateById(id, updateData) {
-    return User.findByIdAndUpdate(id, updateData, {
-      new: true,
-      runValidators: true,
-    });
+    return User.findByIdAndUpdate(
+      id,
+      updateData,
+      {
+        new: true,
+        runValidators: true,
+      },
+    );
   }
 
   async deleteById(id) {

@@ -1,6 +1,7 @@
 import { Router } from "express";
 
 import eventController from "../controllers/event.controller.js";
+
 import protect from "../../../common/middleware/protect.js";
 import validate from "../../../common/middleware/validate.js";
 

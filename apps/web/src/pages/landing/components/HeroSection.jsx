@@ -6,28 +6,37 @@ import {
 } from 'lucide-react'
 import { Link } from 'react-router-dom'
 
+import LightLines from './LightLines'
+import Dashboard3D from './Dashboard3D'
+import TextAnimation from './TextAnimation'
+import MorphText from './MorphText'
+
 function HeroSection() {
   return (
-    <section className="relative flex min-h-screen items-center overflow-hidden bg-zinc-950 px-4 pb-20 pt-32 text-white sm:px-6 lg:px-8">
+    <section className="relative min-h-screen overflow-hidden bg-zinc-950 px-4 pb-16 pt-28 text-white sm:px-6 sm:pt-32 lg:px-8">
 
-      {/* Aurora Background */}
-      <div className="pointer-events-none absolute inset-0 -z-0 overflow-hidden">
+      {/* Background */}
+      <LightLines
+        linesOpacity={0.025}
+        lightsOpacity={0.55}
+        speedMultiplier={1}
+        gradientFrom="#070A18"
+        gradientTo="#17102F"
+        lightColor="#ffffff"
+        lineColor="#A5B4FC"
+      />
 
-        <div className="absolute left-1/2 top-1/4 size-[500px] -translate-x-1/2 rounded-full bg-indigo-500/10 blur-[120px]" />
+      {/* Dark Overlay */}
+      <div className="pointer-events-none absolute inset-0 z-[1] bg-black/45" />
 
-        <div className="absolute -left-32 top-1/3 size-[400px] rounded-full bg-violet-500/10 blur-[120px]" />
-
-        <div className="absolute -right-32 bottom-0 size-[400px] rounded-full bg-blue-500/10 blur-[120px]" />
-
-      </div>
-
+      {/* Content */}
       <div className="relative z-10 mx-auto w-full max-w-7xl">
 
-        {/* Hero Content */}
-        <div className="mx-auto max-w-4xl text-center">
+        {/* Hero Heading */}
+        <div className="mx-auto max-w-5xl text-center">
 
           {/* Badge */}
-          <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-indigo-500/30 bg-indigo-500/10 px-3.5 py-2 text-xs font-semibold text-indigo-300 shadow-lg shadow-indigo-500/5 backdrop-blur-xl">
+          <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-indigo-400/25 bg-indigo-500/10 px-3.5 py-2 text-xs font-semibold text-indigo-200 backdrop-blur-xl">
 
             <Sparkles size={14} />
 
@@ -35,41 +44,52 @@ function HeroSection() {
               The modern campus ecosystem
             </span>
 
-            <span className="ml-1 size-1.5 rounded-full bg-indigo-400 shadow-[0_0_8px_rgba(129,140,248,0.8)]" />
+            <span className="size-1.5 rounded-full bg-indigo-300" />
 
-            <span className="text-indigo-300/70">
+            <span className="text-indigo-200/70">
               Built for students
             </span>
 
           </div>
 
-          {/* Heading */}
-          <h1 className="font-heading text-5xl font-bold leading-[0.98] tracking-[-0.055em] text-white sm:text-6xl lg:text-7xl">
+          {/* Main Heading */}
+          <h1 className="font-heading text-5xl font-bold leading-none tracking-[-0.055em] text-white sm:text-6xl lg:text-7xl">
 
-            Your campus.
-
-            <br />
-
-            <span className="bg-gradient-to-r from-indigo-400 via-violet-400 to-blue-400 bg-clip-text text-transparent">
-              Connected.
-            </span>
+            <TextAnimation delay={0.1}>
+              Your campus.
+            </TextAnimation>
 
           </h1>
 
+          {/* Morphing Heading */}
+          <div className="mt-1 flex justify-center">
+
+            <MorphText
+              words={[
+                'CONNECTED.',
+                'LEARN.',
+                'GROW.',
+                'DISCOVER.',
+              ]}
+              interval={2800}
+              fontSize="clamp(3rem, 7vw, 6.5rem)"
+            />
+
+          </div>
+
           {/* Description */}
-          <p className="mx-auto mt-7 max-w-2xl text-base leading-7 text-zinc-400 sm:text-lg sm:leading-8">
+          <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-zinc-300 sm:text-lg sm:leading-8">
             One platform for academics, events, clubs,
             resources, opportunities, and the people
             who make your campus experience meaningful.
           </p>
 
           {/* CTA */}
-          <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
+          <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
 
-            {/* Get Started */}
             <Link
               to="/register"
-              className="group flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-white px-6 text-sm font-semibold text-zinc-950 shadow-lg shadow-black/20 ring-1 ring-white/10 transition-all duration-300 hover:-translate-y-0.5 hover:bg-zinc-100 hover:shadow-xl sm:w-auto"
+              className="group flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-white px-6 text-sm font-semibold text-zinc-950 shadow-lg shadow-black/20 transition-all duration-300 hover:-translate-y-0.5 hover:bg-zinc-100 sm:w-auto"
             >
               Get started
 
@@ -79,10 +99,9 @@ function HeroSection() {
               />
             </Link>
 
-            {/* Explore */}
             <a
               href="#features"
-              className="group flex h-12 w-full items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/5 px-6 text-sm font-semibold text-white shadow-lg backdrop-blur-xl transition-all duration-300 hover:-translate-y-0.5 hover:border-white/20 hover:bg-white/10 hover:shadow-xl sm:w-auto"
+              className="group flex h-12 w-full items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/10 px-6 text-sm font-semibold text-white backdrop-blur-xl transition-all duration-300 hover:-translate-y-0.5 hover:bg-white/15 sm:w-auto"
             >
               <Play
                 size={15}
@@ -96,7 +115,7 @@ function HeroSection() {
           </div>
 
           {/* Trust Points */}
-          <div className="mt-9 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs font-medium text-zinc-500">
+          <div className="mt-7 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs font-medium text-zinc-300">
 
             <span className="flex items-center gap-1.5">
               <CheckCircle2
@@ -106,7 +125,7 @@ function HeroSection() {
               Built for campus life
             </span>
 
-            <span className="hidden size-1 rounded-full bg-zinc-700 sm:block" />
+            <span className="hidden size-1 rounded-full bg-zinc-500 sm:block" />
 
             <span className="flex items-center gap-1.5">
               <CheckCircle2
@@ -116,7 +135,7 @@ function HeroSection() {
               One connected platform
             </span>
 
-            <span className="hidden size-1 rounded-full bg-zinc-700 sm:block" />
+            <span className="hidden size-1 rounded-full bg-zinc-500 sm:block" />
 
             <span className="flex items-center gap-1.5">
               <CheckCircle2
@@ -130,83 +149,10 @@ function HeroSection() {
 
         </div>
 
-        {/* Product Preview */}
-        <div className="mx-auto mt-16 max-w-5xl sm:mt-20">
+        {/* 3D Dashboard */}
+        <div className="relative mx-auto mt-12 max-w-6xl sm:mt-16">
 
-          <div className="relative rounded-[28px] border border-white/10 bg-white/[0.03] p-2 shadow-2xl shadow-indigo-500/10 backdrop-blur-xl">
-
-            <div className="overflow-hidden rounded-[22px] border border-white/10 bg-zinc-950">
-
-              {/* Browser Bar */}
-              <div className="flex h-10 items-center gap-1.5 border-b border-white/10 bg-white/[0.03] px-4">
-
-                <span className="size-2.5 rounded-full bg-red-400/80" />
-                <span className="size-2.5 rounded-full bg-amber-400/80" />
-                <span className="size-2.5 rounded-full bg-emerald-400/80" />
-
-                <div className="mx-auto hidden h-5 w-64 rounded-md bg-white/5 sm:block" />
-
-              </div>
-
-              {/* Dashboard Preview */}
-              <div className="grid min-h-[280px] grid-cols-12 gap-2 p-3 sm:min-h-[360px] sm:gap-3 sm:p-5">
-
-                {/* Sidebar */}
-                <div className="col-span-2 hidden rounded-xl bg-white/[0.03] p-3 sm:block">
-
-                  <div className="mb-5 h-5 w-20 rounded-md bg-indigo-500/20" />
-
-                  <div className="space-y-2">
-
-                    <div className="h-7 rounded-lg bg-indigo-500/10" />
-
-                    <div className="h-7 rounded-lg bg-white/5" />
-
-                    <div className="h-7 rounded-lg bg-white/5" />
-
-                    <div className="h-7 rounded-lg bg-white/5" />
-
-                  </div>
-
-                </div>
-
-                {/* Main Preview */}
-                <div className="col-span-12 space-y-2 sm:col-span-10 sm:space-y-3">
-
-                  <div className="h-12 rounded-xl bg-white/[0.04]" />
-
-                  <div className="grid grid-cols-3 gap-2 sm:gap-3">
-
-                    <div className="col-span-2 h-32 rounded-xl bg-gradient-to-br from-indigo-500 to-violet-500 sm:h-44" />
-
-                    <div className="space-y-2 sm:space-y-3">
-
-                      <div className="h-[62px] rounded-xl bg-white/[0.04] sm:h-[85px]" />
-
-                      <div className="h-[62px] rounded-xl bg-white/[0.04] sm:h-[85px]" />
-
-                    </div>
-
-                  </div>
-
-                  <div className="grid grid-cols-2 gap-2 sm:gap-3">
-
-                    <div className="h-24 rounded-xl bg-white/[0.04] sm:h-28" />
-
-                    <div className="h-24 rounded-xl bg-white/[0.04] sm:h-28" />
-
-                  </div>
-
-                </div>
-
-              </div>
-
-            </div>
-
-            {/* Glow */}
-            <div className="pointer-events-none absolute -bottom-20 left-1/2 -z-10 h-40 w-2/3 -translate-x-1/2 rounded-full bg-indigo-500/20 blur-3xl" />
-
-          </div>
+          <Dashboard3D />
 
         </div>
 

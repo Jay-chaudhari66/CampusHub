@@ -1,29 +1,35 @@
-import { Navigate, Route, Routes } from 'react-router-dom'
+import { Navigate, Route, Routes } from "react-router-dom";
 
-import AppLayout from '../layouts/AppLayout'
+import AppLayout from "../layouts/AppLayout";
+import LandingPage from "../pages/landing/LandingPage";
+import Login from "../pages/auth/Login";
+import Register from "../pages/auth/Register";
+import VerifyEmail from "../pages/auth/VerifyEmail";
+import Profile from "../pages/profile/Profile";
+import Events from "../pages/events/Events";
+import Notifications from "../pages/notifications/Notifications";
+import Classmates from "../pages/classmates/Classmates";
+import Academics from "../pages/academics/Academics";
+import Clubs from "../pages/clubs/Clubs";
+import StudentDashboard from "../pages/student/StudentDashboard";
+import Results from "../pages/student/Results";
 
-import LandingPage from '../pages/landing/LandingPage'
-import Login from '../pages/auth/Login'
-import Register from '../pages/auth/Register'
-import VerifyEmail from '../pages/auth/VerifyEmail'
-import Profile from '../pages/profile/Profile'
-import Events from '../pages/events/Events'
-import Notifications from '../pages/notifications/Notifications'
+import FacultyDashboard from "../pages/faculty/FacultyDashboard";
+import FacultyCourses from "../pages/faculty/Courses";
+import Grading from "../pages/faculty/Grading";
+import Students from "../pages/faculty/Students";
 
-import StudentDashboard from '../pages/student/StudentDashboard'
-import FacultyDashboard from '../pages/faculty/FacultyDashboard'
-import AdminDashboard from '../pages/admin/AdminDashboard'
+import AdminDashboard from "../pages/admin/AdminDashboard";
+import AdminCourses from "../pages/admin/Courses";
 
-import ProtectedRoute from '../components/common/ProtectedRoute'
+import ProtectedRoute from "../components/common/ProtectedRoute";
 
 function AppRoutes() {
   return (
     <Routes>
-
       {/* =========================
           LANDING
       ========================== */}
-
       <Route
         path="/"
         element={<LandingPage />}
@@ -32,7 +38,6 @@ function AppRoutes() {
       {/* =========================
           AUTHENTICATION
       ========================== */}
-
       <Route
         path="/login"
         element={<Login />}
@@ -51,13 +56,10 @@ function AppRoutes() {
       {/* =========================
           STUDENT DASHBOARD
       ========================== */}
-
       <Route
         path="/student/dashboard"
         element={
-          <ProtectedRoute
-            allowedRoles={['student']}
-          >
+          <ProtectedRoute allowedRoles={["student"]}>
             <AppLayout>
               <StudentDashboard />
             </AppLayout>
@@ -66,9 +68,22 @@ function AppRoutes() {
       />
 
       {/* =========================
+          STUDENT RESULTS
+      ========================== */}
+      <Route
+        path="/student/results"
+        element={
+          <ProtectedRoute allowedRoles={["student"]}>
+            <AppLayout>
+              <Results />
+            </AppLayout>
+          </ProtectedRoute>
+        }
+      />
+
+      {/* =========================
           EVENTS
       ========================== */}
-
       <Route
         path="/events"
         element={
@@ -81,9 +96,50 @@ function AppRoutes() {
       />
 
       {/* =========================
+          CLASSMATES
+      ========================== */}
+      <Route
+        path="/classmates"
+        element={
+          <ProtectedRoute allowedRoles={["student"]}>
+            <AppLayout>
+              <Classmates />
+            </AppLayout>
+          </ProtectedRoute>
+        }
+      />
+
+      {/* =========================
+          ACADEMICS / COURSES
+      ========================== */}
+      <Route
+        path="/academics"
+        element={
+          <ProtectedRoute allowedRoles={["student"]}>
+            <AppLayout>
+              <Academics />
+            </AppLayout>
+          </ProtectedRoute>
+        }
+      />
+
+      {/* =========================
+          CLUBS
+      ========================== */}
+      <Route
+        path="/clubs"
+        element={
+          <ProtectedRoute allowedRoles={["student"]}>
+            <AppLayout>
+              <Clubs />
+            </AppLayout>
+          </ProtectedRoute>
+        }
+      />
+
+      {/* =========================
           NOTIFICATIONS
       ========================== */}
-
       <Route
         path="/notifications"
         element={
@@ -98,13 +154,10 @@ function AppRoutes() {
       {/* =========================
           FACULTY DASHBOARD
       ========================== */}
-
       <Route
         path="/faculty/dashboard"
         element={
-          <ProtectedRoute
-            allowedRoles={['faculty']}
-          >
+          <ProtectedRoute allowedRoles={["faculty"]}>
             <AppLayout>
               <FacultyDashboard />
             </AppLayout>
@@ -113,15 +166,54 @@ function AppRoutes() {
       />
 
       {/* =========================
+          FACULTY COURSES
+      ========================== */}
+      <Route
+        path="/faculty/courses"
+        element={
+          <ProtectedRoute allowedRoles={["faculty"]}>
+            <AppLayout>
+              <FacultyCourses />
+            </AppLayout>
+          </ProtectedRoute>
+        }
+      />
+
+      {/* =========================
+          FACULTY GRADING
+      ========================== */}
+      <Route
+        path="/faculty/grading"
+        element={
+          <ProtectedRoute allowedRoles={["faculty"]}>
+            <AppLayout>
+              <Grading />
+            </AppLayout>
+          </ProtectedRoute>
+        }
+      />
+
+      {/* =========================
+          FACULTY STUDENTS
+      ========================== */}
+      <Route
+        path="/students"
+        element={
+          <ProtectedRoute allowedRoles={["faculty"]}>
+            <AppLayout>
+              <Students />
+            </AppLayout>
+          </ProtectedRoute>
+        }
+      />
+
+      {/* =========================
           ADMIN DASHBOARD
       ========================== */}
-
       <Route
         path="/admin/dashboard"
         element={
-          <ProtectedRoute
-            allowedRoles={['super_admin']}
-          >
+          <ProtectedRoute allowedRoles={["super_admin"]}>
             <AppLayout>
               <AdminDashboard />
             </AppLayout>
@@ -130,9 +222,22 @@ function AppRoutes() {
       />
 
       {/* =========================
+          ADMIN COURSES
+      ========================== */}
+      <Route
+        path="/admin/courses"
+        element={
+          <ProtectedRoute allowedRoles={["super_admin"]}>
+            <AppLayout>
+              <AdminCourses />
+            </AppLayout>
+          </ProtectedRoute>
+        }
+      />
+
+      {/* =========================
           PROFILE
       ========================== */}
-
       <Route
         path="/profile"
         element={
@@ -147,19 +252,12 @@ function AppRoutes() {
       {/* =========================
           FALLBACK
       ========================== */}
-
       <Route
         path="*"
-        element={
-          <Navigate
-            to="/"
-            replace
-          />
-        }
+        element={<Navigate to="/" replace />}
       />
-
     </Routes>
-  )
+  );
 }
 
-export default AppRoutes
+export default AppRoutes;

@@ -23,7 +23,6 @@ class AuthService {
 
     await sendMail({
       to: user.email,
-
       subject:
         "Verify your CampusHub email address",
 
@@ -121,8 +120,30 @@ If you did not create a CampusHub account, you can safely ignore this email.
       );
     }
 
+    // Prepare academic data
+    const academic = {
+      university: userData.academic?.university || "",
+      college: userData.academic?.college || "",
+      department: userData.academic?.department || "",
+    };
+
+    // Student-specific academic fields
+    if (userData.role === "student") {
+      academic.degree = userData.academic?.degree || "";
+      academic.semester = userData.academic?.semester || null;
+    }
+
+    // Create only allowed registration data
+    const registrationData = {
+      fullName: userData.fullName,
+      email: userData.email,
+      password: userData.password,
+      role: userData.role || "student",
+      academic,
+    };
+
     // Create user
-    const user = await User.create(userData);
+    const user = await User.create(registrationData);
 
     // Generate email verification token
     const {
@@ -141,7 +162,8 @@ If you did not create a CampusHub account, you can safely ignore this email.
       validateBeforeSave: false,
     });
 
-    // Send verification email (non-blocking — don't fail registration if email fails)
+    // Send verification email
+    // Registration should not fail if email sending fails
     try {
       await this.sendVerificationEmail(
         user,
@@ -295,7 +317,7 @@ If you did not create a CampusHub account, you can safely ignore this email.
     // Mark email as verified
     user.isEmailVerified = true;
 
-    // Remove verification token after successful verification
+    // Remove verification token
     user.emailVerificationToken = null;
     user.emailVerificationExpiresAt = null;
 
@@ -320,20 +342,18 @@ If you did not create a CampusHub account, you can safely ignore this email.
       return true;
     }
 
-    // No need to send verification email
-    // if the account is already verified.
+    // Already verified
     if (user.isEmailVerified) {
       return true;
     }
 
-    // Generate a completely new verification token
+    // Generate new verification token
     const {
       token,
       hashedToken,
       expiresAt,
     } = generateEmailVerificationToken();
 
-    // Replace old verification token
     user.emailVerificationToken =
       hashedToken;
 

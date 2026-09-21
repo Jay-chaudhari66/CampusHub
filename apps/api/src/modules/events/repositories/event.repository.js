@@ -18,7 +18,9 @@ class EventRepository {
         "organizer",
         "fullName email role avatar",
       )
-      .sort({ date: 1, startTime: 1 });
+      .sort({
+        createdAt: -1,
+      });
   }
 
   async updateById(id, updateData) {

@@ -4,6 +4,7 @@ import {
   useContext,
   useEffect,
   useMemo,
+  useRef,
   useState,
 } from 'react'
 
@@ -76,8 +77,57 @@ export function AuthProvider({ children }) {
     setUnreadNotificationCount,
   ] = useState(0)
 
+  /*
+   * Store IDs of notifications
+   * already known by frontend.
+   */
+  const previousNotificationIds =
+    useRef(new Set())
+
   const isAuthenticated =
     Boolean(accessToken)
+
+  /*
+   * =========================
+   * NOTIFICATION SOUND
+   * =========================
+   */
+
+  function playNotificationSound() {
+    console.log(
+      'Attempting to play notification sound...',
+    )
+
+    try {
+      const audio = new Audio(
+        '/sounds/notification.mp3',
+      )
+
+      audio.volume = 1
+
+      audio.preload = 'auto'
+
+      audio
+        .play()
+        .then(() => {
+          console.log(
+            'NOTIFICATION SOUND PLAYED SUCCESSFULLY',
+          )
+        })
+        .catch((error) => {
+          console.error(
+            'NOTIFICATION SOUND FAILED:',
+            error.name,
+            error.message,
+          )
+        })
+    } catch (error) {
+      console.error(
+        'NOTIFICATION AUDIO ERROR:',
+        error,
+      )
+    }
+  }
 
   /*
    * =========================
@@ -181,11 +231,6 @@ export function AuthProvider({ children }) {
           error,
         )
 
-        /*
-         * If the request failed after
-         * refresh handling, clear the
-         * invalid authentication state.
-         */
         if (
           error?.message ===
           'Your session has expired. Please log in again.'
@@ -213,6 +258,10 @@ export function AuthProvider({ children }) {
       if (!accessToken) {
         setNotifications([])
         setUnreadNotificationCount(0)
+
+        previousNotificationIds.current =
+          new Set()
+
         return
       }
 
@@ -227,6 +276,47 @@ export function AuthProvider({ children }) {
           Array.isArray(notificationData)
             ? notificationData
             : []
+
+        /*
+         * Find newly created notifications.
+         */
+        const newNotifications =
+          notificationList.filter(
+            (notification) =>
+              !previousNotificationIds.current.has(
+                notification._id,
+              ),
+          )
+
+        /*
+         * Don't play sound on initial load.
+         *
+         * Play sound only when a new
+         * notification is detected.
+         */
+        if (
+          previousNotificationIds.current
+            .size > 0 &&
+          newNotifications.length > 0
+        ) {
+          console.log(
+            'New CampusHub notification detected:',
+            newNotifications,
+          )
+
+          playNotificationSound()
+        }
+
+        /*
+         * Update known notification IDs.
+         */
+        previousNotificationIds.current =
+          new Set(
+            notificationList.map(
+              (notification) =>
+                notification._id,
+            ),
+          )
 
         setNotifications(
           notificationList,
@@ -247,10 +337,6 @@ export function AuthProvider({ children }) {
           error,
         )
 
-        /*
-         * Never allow the notification
-         * state to become undefined.
-         */
         setNotifications([])
         setUnreadNotificationCount(0)
       }
@@ -361,11 +447,6 @@ export function AuthProvider({ children }) {
             ),
         )
 
-        /*
-         * Only decrease unread count
-         * if the deleted notification
-         * was unread.
-         */
         setUnreadNotificationCount(
           (count) => {
             const deletedNotification =
@@ -388,6 +469,10 @@ export function AuthProvider({ children }) {
             return count
           },
         )
+
+        previousNotificationIds.current.delete(
+          notificationId,
+        )
       },
       [
         accessToken,
@@ -408,18 +493,31 @@ export function AuthProvider({ children }) {
 
   /*
    * =========================
-   * LOAD NOTIFICATIONS
+   * NOTIFICATION POLLING
    * =========================
    */
 
   useEffect(() => {
-    if (!loading && accessToken) {
-      loadNotifications()
-    }
-
     if (!accessToken) {
       setNotifications([])
       setUnreadNotificationCount(0)
+
+      previousNotificationIds.current =
+        new Set()
+
+      return
+    }
+
+    if (!loading) {
+      loadNotifications()
+    }
+
+    const interval = setInterval(() => {
+      loadNotifications()
+    }, 30000)
+
+    return () => {
+      clearInterval(interval)
     }
   }, [
     loading,
@@ -471,8 +569,9 @@ export function AuthProvider({ children }) {
       setUser(loggedInUser)
 
       /*
-       * Load notifications after
-       * successful login.
+       * Load existing notifications.
+       *
+       * No sound during login.
        */
       try {
         const notificationData =
@@ -486,6 +585,14 @@ export function AuthProvider({ children }) {
           Array.isArray(notificationData)
             ? notificationData
             : []
+
+        previousNotificationIds.current =
+          new Set(
+            notificationList.map(
+              (notification) =>
+                notification._id,
+            ),
+          )
 
         setNotifications(
           notificationList,
@@ -505,6 +612,9 @@ export function AuthProvider({ children }) {
 
         setNotifications([])
         setUnreadNotificationCount(0)
+
+        previousNotificationIds.current =
+          new Set()
       }
 
       return authData
@@ -602,6 +712,9 @@ export function AuthProvider({ children }) {
 
     setNotifications([])
     setUnreadNotificationCount(0)
+
+    previousNotificationIds.current =
+      new Set()
   }
 
   /*

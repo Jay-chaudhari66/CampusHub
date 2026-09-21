@@ -1,9 +1,14 @@
 import { Router } from "express";
+
 import userController from "../controllers/user.controller.js";
+
 import protect from "../../../common/middleware/protect.js";
 import authorize from "../../../common/middleware/authorize.js";
 import validate from "../../../common/middleware/validate.js";
-import { updateUserValidation } from "../validations/user.validation.js";
+
+import {
+  updateUserValidation,
+} from "../validations/user.validation.js";
 
 const router = Router();
 
@@ -21,6 +26,15 @@ router.patch(
   updateUserValidation,
   validate,
   userController.updateUser,
+);
+
+/* ------------------- Faculty routes ------------------- */
+
+router.get(
+  "/faculty-students",
+  protect,
+  authorize("faculty"),
+  userController.getFacultyStudents,
 );
 
 /* ------------------- Super Admin routes ------------------- */
