@@ -1,3 +1,4 @@
+
 import User from "../models/user.model.js";
 
 class UserRepository {
@@ -28,6 +29,76 @@ class UserRepository {
     })
       .select("_id fullName email avatar academic")
       .sort({ fullName: 1 });
+  }
+
+  // Admin: Get users with filters and pagination
+  async findUsers({
+    filter = {},
+    skip = 0,
+    limit = 10,
+  } = {}) {
+    return User.find(filter)
+      .select("-password -emailVerificationToken -emailVerificationExpiresAt")
+      .sort({ createdAt: -1 })
+      .skip(skip)
+      .limit(limit);
+  }
+
+  async countUsers(filter = {}) {
+    return User.countDocuments(filter);
+  }
+
+  async countByRole() {
+    return User.aggregate([
+      {
+        $group: {
+          _id: "$role",
+          count: { $sum: 1 },
+        },
+      },
+    ]);
+  }
+
+  async countByStatus() {
+    return User.aggregate([
+      {
+        $group: {
+          _id: "$status",
+          count: { $sum: 1 },
+        },
+      },
+    ]);
+  }
+
+  // Admin: Get monthly user registrations
+  async getMonthlyRegistrations(startDate) {
+    return User.aggregate([
+      {
+        $match: {
+          createdAt: {
+            $gte: startDate,
+          },
+        },
+      },
+      {
+        $group: {
+          _id: {
+            $dateToString: {
+              format: "%Y-%m",
+              date: "$createdAt",
+            },
+          },
+          registrations: {
+            $sum: 1,
+          },
+        },
+      },
+      {
+        $sort: {
+          _id: 1,
+        },
+      },
+    ]);
   }
 
   async updateById(id, updateData) {

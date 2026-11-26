@@ -1,13 +1,11 @@
+
 import { apiRequest } from "./apiClient";
 
 export async function getMyCourses({
   accessToken,
   refreshSession,
 } = {}) {
-  const {
-    response,
-    data,
-  } = await apiRequest(
+  const { response, data } = await apiRequest(
     "/courses/my-courses",
     {
       accessToken,
@@ -17,8 +15,7 @@ export async function getMyCourses({
 
   if (!response.ok) {
     throw new Error(
-      data?.message ||
-        "Unable to retrieve your courses.",
+      data?.message || "Unable to retrieve your courses.",
     );
   }
 
@@ -29,10 +26,7 @@ export async function getFacultyCourses({
   accessToken,
   refreshSession,
 } = {}) {
-  const {
-    response,
-    data,
-  } = await apiRequest(
+  const { response, data } = await apiRequest(
     "/courses/faculty-courses",
     {
       accessToken,
@@ -42,8 +36,7 @@ export async function getFacultyCourses({
 
   if (!response.ok) {
     throw new Error(
-      data?.message ||
-        "Unable to retrieve your faculty courses.",
+      data?.message || "Unable to retrieve your faculty courses.",
     );
   }
 
@@ -54,10 +47,7 @@ export async function getFacultyStudents({
   accessToken,
   refreshSession,
 } = {}) {
-  const {
-    response,
-    data,
-  } = await apiRequest(
+  const { response, data } = await apiRequest(
     "/users/faculty-students",
     {
       accessToken,
@@ -67,22 +57,42 @@ export async function getFacultyStudents({
 
   if (!response.ok) {
     throw new Error(
-      data?.message ||
-        "Unable to retrieve your students.",
+      data?.message || "Unable to retrieve your students.",
     );
   }
 
   return data?.data || [];
 }
 
+export async function getFacultyStudentDetails(
+  studentId,
+  {
+    accessToken,
+    refreshSession,
+  } = {},
+) {
+  const { response, data } = await apiRequest(
+    `/users/faculty-students/${studentId}`,
+    {
+      accessToken,
+      refreshSession,
+    },
+  );
+
+  if (!response.ok) {
+    throw new Error(
+      data?.message || "Unable to retrieve student details.",
+    );
+  }
+
+  return data?.data || null;
+}
+
 export async function getCourses({
   accessToken,
   refreshSession,
 } = {}) {
-  const {
-    response,
-    data,
-  } = await apiRequest(
+  const { response, data } = await apiRequest(
     "/courses",
     {
       accessToken,
@@ -92,8 +102,7 @@ export async function getCourses({
 
   if (!response.ok) {
     throw new Error(
-      data?.message ||
-        "Unable to retrieve courses.",
+      data?.message || "Unable to retrieve courses.",
     );
   }
 
@@ -107,10 +116,7 @@ export async function getCourseById(
     refreshSession,
   } = {},
 ) {
-  const {
-    response,
-    data,
-  } = await apiRequest(
+  const { response, data } = await apiRequest(
     `/courses/${courseId}`,
     {
       accessToken,
@@ -120,8 +126,7 @@ export async function getCourseById(
 
   if (!response.ok) {
     throw new Error(
-      data?.message ||
-        "Unable to retrieve the course.",
+      data?.message || "Unable to retrieve the course.",
     );
   }
 
@@ -135,10 +140,7 @@ export async function createCourse(
     refreshSession,
   } = {},
 ) {
-  const {
-    response,
-    data,
-  } = await apiRequest(
+  const { response, data } = await apiRequest(
     "/courses",
     {
       method: "POST",
@@ -153,8 +155,7 @@ export async function createCourse(
 
   if (!response.ok) {
     throw new Error(
-      data?.message ||
-        "Unable to create the course.",
+      data?.message || "Unable to create the course.",
     );
   }
 
@@ -169,10 +170,7 @@ export async function updateCourse(
     refreshSession,
   } = {},
 ) {
-  const {
-    response,
-    data,
-  } = await apiRequest(
+  const { response, data } = await apiRequest(
     `/courses/${courseId}`,
     {
       method: "PATCH",
@@ -187,8 +185,7 @@ export async function updateCourse(
 
   if (!response.ok) {
     throw new Error(
-      data?.message ||
-        "Unable to update the course.",
+      data?.message || "Unable to update the course.",
     );
   }
 
@@ -202,10 +199,7 @@ export async function deleteCourse(
     refreshSession,
   } = {},
 ) {
-  const {
-    response,
-    data,
-  } = await apiRequest(
+  const { response, data } = await apiRequest(
     `/courses/${courseId}`,
     {
       method: "DELETE",
@@ -216,8 +210,7 @@ export async function deleteCourse(
 
   if (!response.ok) {
     throw new Error(
-      data?.message ||
-        "Unable to delete the course.",
+      data?.message || "Unable to delete the course.",
     );
   }
 

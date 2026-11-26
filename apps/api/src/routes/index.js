@@ -1,3 +1,4 @@
+
 import { Router } from "express";
 
 import userRoutes from "../modules/users/routes/user.routes.js";
@@ -9,104 +10,53 @@ import classmateRoutes from "../modules/classmates/routes/classmate.routes.js";
 import courseRoutes from "../modules/courses/routes/course.routes.js";
 import clubRoutes from "../modules/clubs/routes/club.routes.js";
 import gradeRoutes from "../modules/grades/routes/grade.routes.js";
+import assignmentRoutes from "../modules/assignments/assignment.routes.js";
+import facultyMessageRoutes from "../modules/messages/routes/faculty-message.routes.js";
 
 const router = Router();
 
-/**
- * Health Check Route
- * GET /api/v1/health
- */
+// Health Check
 router.get("/health", (req, res) => {
   res.status(200).json({
     success: true,
-    message:
-      "CampusHub API is running successfully 🚀",
+    message: "CampusHub API is running successfully 🚀",
     version: "1.0.0",
     environment: process.env.NODE_ENV,
-    timestamp:
-      new Date().toISOString(),
+    timestamp: new Date().toISOString(),
   });
 });
 
-/**
- * User Routes
- * Base URL: /api/v1/users
- */
-router.use(
-  "/users",
-  userRoutes,
-);
+// User Routes
+router.use("/users", userRoutes);
 
-/**
- * Auth Routes
- * Base URL: /api/v1/auth
- */
-router.use(
-  "/auth",
-  authRoutes,
-);
+// Auth Routes
+router.use("/auth", authRoutes);
 
-/**
- * Event Routes
- * Base URL: /api/v1/events
- */
-router.use(
-  "/events",
-  eventRoutes,
-);
+// Event Routes
+router.use("/events", eventRoutes);
 
-/**
- * Notification Routes
- * Base URL: /api/v1/notifications
- */
-router.use(
-  "/notifications",
-  notificationRoutes,
-);
+// Notification Routes
+router.use("/notifications", notificationRoutes);
 
-/**
- * Academic Routes
- * Base URL: /api/v1/academics
- */
-router.use(
-  "/academics",
-  academicRoutes,
-);
+// Academic Routes
+router.use("/academics", academicRoutes);
 
-/**
- * Classmate Routes
- * Base URL: /api/v1/classmates
- */
-router.use(
-  "/classmates",
-  classmateRoutes,
-);
+// Classmate Routes
+router.use("/classmates", classmateRoutes);
 
-/**
- * Course Routes
- * Base URL: /api/v1/courses
- */
-router.use(
-  "/courses",
-  courseRoutes,
-);
+// Course Routes
+router.use("/courses", courseRoutes);
 
-/**
- * Club Routes
- * Base URL: /api/v1/clubs
- */
-router.use(
-  "/clubs",
-  clubRoutes,
-);
+// Club Routes
+router.use("/clubs", clubRoutes);
 
-/**
- * Grade Routes
- * Base URL: /api/v1/grades
- */
-router.use(
-  "/grades",
-  gradeRoutes,
-);
+// Grade Routes
+router.use("/grades", gradeRoutes);
+
+// Assignment Routes
+router.use("/assignments", assignmentRoutes);
+
+// Faculty Message Routes
+router.use("/messages", facultyMessageRoutes);
 
 export default router;

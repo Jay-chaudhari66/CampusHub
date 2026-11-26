@@ -1,3 +1,4 @@
+
 import { Navigate, Route, Routes } from "react-router-dom";
 
 import AppLayout from "../layouts/AppLayout";
@@ -5,57 +6,46 @@ import LandingPage from "../pages/landing/LandingPage";
 import Login from "../pages/auth/Login";
 import Register from "../pages/auth/Register";
 import VerifyEmail from "../pages/auth/VerifyEmail";
+
 import Profile from "../pages/profile/Profile";
+import FacultyProfile from "../pages/faculty/Profile";
+
 import Events from "../pages/events/Events";
 import Notifications from "../pages/notifications/Notifications";
 import Classmates from "../pages/classmates/Classmates";
 import Academics from "../pages/academics/Academics";
 import Clubs from "../pages/clubs/Clubs";
+
 import StudentDashboard from "../pages/student/StudentDashboard";
 import Results from "../pages/student/Results";
+import StudentAssignments from "../pages/student/Assignments";
 
 import FacultyDashboard from "../pages/faculty/FacultyDashboard";
 import FacultyCourses from "../pages/faculty/Courses";
 import Grading from "../pages/faculty/Grading";
 import Students from "../pages/faculty/Students";
+import StudentDetails from "../pages/faculty/StudentDetails";
+import Assignments from "../pages/faculty/Assignments";
+import FacultyMessages from "../pages/faculty/Messages";
 
 import AdminDashboard from "../pages/admin/AdminDashboard";
 import AdminCourses from "../pages/admin/Courses";
+import AdminUsers from "../pages/admin/Users";
 
 import ProtectedRoute from "../components/common/ProtectedRoute";
 
 function AppRoutes() {
   return (
     <Routes>
-      {/* =========================
-          LANDING
-      ========================== */}
-      <Route
-        path="/"
-        element={<LandingPage />}
-      />
+      {/* LANDING */}
+      <Route path="/" element={<LandingPage />} />
 
-      {/* =========================
-          AUTHENTICATION
-      ========================== */}
-      <Route
-        path="/login"
-        element={<Login />}
-      />
+      {/* AUTHENTICATION */}
+      <Route path="/login" element={<Login />} />
+      <Route path="/register" element={<Register />} />
+      <Route path="/verify-email/:token" element={<VerifyEmail />} />
 
-      <Route
-        path="/register"
-        element={<Register />}
-      />
-
-      <Route
-        path="/verify-email/:token"
-        element={<VerifyEmail />}
-      />
-
-      {/* =========================
-          STUDENT DASHBOARD
-      ========================== */}
+      {/* STUDENT DASHBOARD */}
       <Route
         path="/student/dashboard"
         element={
@@ -67,9 +57,7 @@ function AppRoutes() {
         }
       />
 
-      {/* =========================
-          STUDENT RESULTS
-      ========================== */}
+      {/* STUDENT RESULTS */}
       <Route
         path="/student/results"
         element={
@@ -81,9 +69,19 @@ function AppRoutes() {
         }
       />
 
-      {/* =========================
-          EVENTS
-      ========================== */}
+      {/* STUDENT ASSIGNMENTS */}
+      <Route
+        path="/student/assignments"
+        element={
+          <ProtectedRoute allowedRoles={["student"]}>
+            <AppLayout>
+              <StudentAssignments />
+            </AppLayout>
+          </ProtectedRoute>
+        }
+      />
+
+      {/* EVENTS */}
       <Route
         path="/events"
         element={
@@ -95,9 +93,7 @@ function AppRoutes() {
         }
       />
 
-      {/* =========================
-          CLASSMATES
-      ========================== */}
+      {/* CLASSMATES */}
       <Route
         path="/classmates"
         element={
@@ -109,9 +105,7 @@ function AppRoutes() {
         }
       />
 
-      {/* =========================
-          ACADEMICS / COURSES
-      ========================== */}
+      {/* ACADEMICS */}
       <Route
         path="/academics"
         element={
@@ -123,9 +117,7 @@ function AppRoutes() {
         }
       />
 
-      {/* =========================
-          CLUBS
-      ========================== */}
+      {/* CLUBS */}
       <Route
         path="/clubs"
         element={
@@ -137,9 +129,7 @@ function AppRoutes() {
         }
       />
 
-      {/* =========================
-          NOTIFICATIONS
-      ========================== */}
+      {/* NOTIFICATIONS */}
       <Route
         path="/notifications"
         element={
@@ -151,9 +141,7 @@ function AppRoutes() {
         }
       />
 
-      {/* =========================
-          FACULTY DASHBOARD
-      ========================== */}
+      {/* FACULTY DASHBOARD */}
       <Route
         path="/faculty/dashboard"
         element={
@@ -165,9 +153,7 @@ function AppRoutes() {
         }
       />
 
-      {/* =========================
-          FACULTY COURSES
-      ========================== */}
+      {/* FACULTY COURSES */}
       <Route
         path="/faculty/courses"
         element={
@@ -179,9 +165,31 @@ function AppRoutes() {
         }
       />
 
-      {/* =========================
-          FACULTY GRADING
-      ========================== */}
+      {/* FACULTY MESSAGES */}
+      <Route
+        path="/messages"
+        element={
+          <ProtectedRoute allowedRoles={["faculty"]}>
+            <AppLayout>
+              <FacultyMessages />
+            </AppLayout>
+          </ProtectedRoute>
+        }
+      />
+
+      {/* FACULTY ASSIGNMENTS */}
+      <Route
+        path="/faculty/assignments"
+        element={
+          <ProtectedRoute allowedRoles={["faculty"]}>
+            <AppLayout>
+              <Assignments />
+            </AppLayout>
+          </ProtectedRoute>
+        }
+      />
+
+      {/* FACULTY GRADING */}
       <Route
         path="/faculty/grading"
         element={
@@ -193,9 +201,7 @@ function AppRoutes() {
         }
       />
 
-      {/* =========================
-          FACULTY STUDENTS
-      ========================== */}
+      {/* FACULTY STUDENTS */}
       <Route
         path="/students"
         element={
@@ -207,9 +213,19 @@ function AppRoutes() {
         }
       />
 
-      {/* =========================
-          ADMIN DASHBOARD
-      ========================== */}
+      {/* FACULTY STUDENT DETAILS */}
+      <Route
+        path="/students/:studentId"
+        element={
+          <ProtectedRoute allowedRoles={["faculty"]}>
+            <AppLayout>
+              <StudentDetails />
+            </AppLayout>
+          </ProtectedRoute>
+        }
+      />
+
+      {/* ADMIN DASHBOARD */}
       <Route
         path="/admin/dashboard"
         element={
@@ -221,9 +237,7 @@ function AppRoutes() {
         }
       />
 
-      {/* =========================
-          ADMIN COURSES
-      ========================== */}
+      {/* ADMIN COURSES */}
       <Route
         path="/admin/courses"
         element={
@@ -235,13 +249,35 @@ function AppRoutes() {
         }
       />
 
-      {/* =========================
-          PROFILE
-      ========================== */}
+      {/* ADMIN USER MANAGEMENT */}
+      <Route
+        path="/admin/users"
+        element={
+          <ProtectedRoute allowedRoles={["super_admin"]}>
+            <AppLayout>
+              <AdminUsers />
+            </AppLayout>
+          </ProtectedRoute>
+        }
+      />
+
+      {/* FACULTY PROFILE */}
       <Route
         path="/profile"
         element={
-          <ProtectedRoute>
+          <ProtectedRoute allowedRoles={["faculty"]}>
+            <AppLayout>
+              <FacultyProfile />
+            </AppLayout>
+          </ProtectedRoute>
+        }
+      />
+
+      {/* STUDENT PROFILE */}
+      <Route
+        path="/student/profile"
+        element={
+          <ProtectedRoute allowedRoles={["student"]}>
             <AppLayout>
               <Profile />
             </AppLayout>
@@ -249,13 +285,8 @@ function AppRoutes() {
         }
       />
 
-      {/* =========================
-          FALLBACK
-      ========================== */}
-      <Route
-        path="*"
-        element={<Navigate to="/" replace />}
-      />
+      {/* FALLBACK */}
+      <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );
 }
